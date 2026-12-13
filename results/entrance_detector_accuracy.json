@@ -1,0 +1,14 @@
+{
+ "auc": {
+  "canopy vs \"a residential building entrance with a canopy extending over the sidewalk\"": 0.6773074253990286,
+  "canopy vs \"a building entrance with a fabric awning\"": 0.7303955586398335,
+  "canopy vs \"a building entrance with a glass and steel canopy\"": 0.693615544760583,
+  "scaffolding vs \"scaffolding or a sidewalk shed covering the building entrance\"": 0.6728201099764336
+ },
+ "n": 150,
+ "positives": {
+  "canopy": 22,
+  "scaffolding": 19,
+  "doorman": 1
+ }
+}
