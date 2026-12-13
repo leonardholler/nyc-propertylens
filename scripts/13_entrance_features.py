@@ -18,16 +18,26 @@ model, _, pre = open_clip.create_model_and_transforms("ViT-B-32", pretrained="la
 tok = open_clip.get_tokenizer("ViT-B-32")
 model.eval()
 
-def square(im):
+import math
+HALF_FOV = math.radians(35)  # Amendment 1: assume a 70-degree horizontal field of view
+
+
+def square(im, rel_angle=0.0):
+    """Square crop of full image height, centred where the address appears in the frame."""
     w, h = im.size
     s = min(w, h)
-    return im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
+    if rel_angle != rel_angle:  # NaN: centre
+        rel_angle = 0.0
+    cx = w / 2 + (w / 2) * math.tan(math.radians(rel_angle)) / math.tan(HALF_FOV)
+    left = int(min(max(cx - s / 2, 0), w - s))
+    return im.crop((left, (h - s) // 2, left + s, (h - s) // 2 + s))
 
 emb = {}
 ids = sel.image_id.tolist()
+REL = dict(zip(sel.image_id, sel.rel_angle))
 with torch.no_grad():
     for i in range(0, len(ids), 64):
-        ims = [square(Image.open(IMG / f"{x}.jpg").convert("RGB")) for x in ids[i:i + 64]]
+        ims = [square(Image.open(IMG / f"{x}.jpg").convert("RGB"), REL[x]) for x in ids[i:i + 64]]
         x1 = torch.stack([pre(im) for im in ims])
         x2 = torch.stack([pre(ImageOps.mirror(im)) for im in ims])
         f = (model.encode_image(x1) + model.encode_image(x2)) / 2
