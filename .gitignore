@@ -6,3 +6,4 @@ data/raw/
 data/images/
 data/houses/raw/
 data/houses/*.npy
+mapillary_token*
