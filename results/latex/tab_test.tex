@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\caption{Held-out test results (2,674 sales in 327 unseen tax blocks). Val is the validation MAE used for selection. MdAPE: median absolute percentage error. $\le$10\%: share of estimates within 10\% of the sale price. $^\dagger$Added after the first test evaluation; see \cref{sec:cv}.}
+\label{tab:test}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Img. & Val & Test MAE & MdAPE & $\le$10\% \\
+\midrule
+Median training price & -- & -- & \$1,415K & 47.8 & 11.2 \\
+Ridge, layout & -- & \$684K & \$697K & 22.3 & 24.0 \\
+Ridge, layout + location & -- & \$540K & \$574K & 16.4 & 29.5 \\
+Ridge, aerial photos only & CLIP & \$1,150K & \$1,335K & 44.7 & 10.8 \\
+Ridge, layout + location + photos & CLIP & \$536K & \$592K & 18.2 & 28.6 \\
+\midrule
+GBT, layout & -- & \$660K & \$624K & 20.1 & 26.6 \\
+GBT, layout + location & -- & \$550K & \$472K & 13.6 & 39.5 \\
+\quad + photo features & CLIP & \$514K & \$515K & 14.5 & 35.9 \\
+\quad + building view only & CLIP & \$503K & \$533K & 14.6 & 35.5 \\
+\quad + neighborhood view only & CLIP & \$506K & \$508K & 13.9 & 37.7 \\
+\quad + photo features & RN-18 & \$516K & \$485K & 14.0 & 37.6 \\
+\quad + photo residual head$^\dagger$ & CLIP & \$557K & \$473K & 14.1 & 38.1 \\
+\quad + photo residual head$^\dagger$ & RN-18 & \$564K & \textbf{\$467K} & 13.3 & 39.9 \\
+\midrule
+Fusion net, layout + location & -- & -- & \$591K & 18.6 & 27.1 \\
+Fusion net, + photos & RN-18 & -- & \$577K & 18.6 & 27.4 \\
+Fusion net, + photos & CLIP & -- & \$631K & 20.8 & 23.9 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table*}

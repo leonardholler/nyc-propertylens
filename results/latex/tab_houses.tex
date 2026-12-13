@@ -1,0 +1,27 @@
+\begin{table}[t]
+\caption{Interior-photo benchmark (535 houses, grouped 5-fold CV, mean $\pm$ s.d. over 3 seeds). Layout: bedrooms, bathrooms, area.}
+\label{tab:houses}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Model & MAE & MdAPE & $\le$10\% \\
+\midrule
+Median price & \$314K $\pm$ 0.5 & 40.1 & 18.4 \\
+Photos only (4 rooms, CLIP) & \$188K $\pm$ 0.5 & 27.3 & 19.8 \\
+Layout + ZIP, GBT & \$185K $\pm$ 5.4 & 21.4 & 27.4 \\
+Layout + ZIP, ridge & \$151K $\pm$ 2.3 & 17.6 & 30.1 \\
+\quad + 4 photos, ResNet-18 & \$155K $\pm$ 3.2 & 19.8 & 26.4 \\
+\quad + bedroom photo, CLIP & \$151K $\pm$ 1.4 & 18.8 & 27.7 \\
+\quad + bathroom photo, CLIP & \$149K $\pm$ 3.4 & 18.1 & 29.3 \\
+\quad + kitchen photo, CLIP & \$150K $\pm$ 3.2 & 18.0 & 29.2 \\
+\quad + frontal photo, CLIP & \$144K $\pm$ 5.7 & 17.2 & 29.8 \\
+\quad + 4 photos, CLIP & \textbf{\$138K} $\pm$ 3.1 & 17.4 & 31.6 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table}

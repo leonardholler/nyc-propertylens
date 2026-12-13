@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{5-fold cross-validation by tax block over all 17,014 sales (hyperparameters fixed from validation). $\Delta$: change in MAE from adding photos to the same model without them, with a 95\% interval from 2,000 bootstrap resamples of the 2,184 blocks.}
+\label{tab:cv}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrl}
+\toprule
+Model & MAE & MdAPE & $\le$10\% & $\Delta$MAE [95\% CI] \\
+\midrule
+GBT, layout + location & \$521K & 14.2 & 36.6 & -- \\
+\quad + CLIP photo features & \$541K & 15.0 & 35.3 & +3.8\% [+0.4\%, +7.4\%] \\
+\quad + CLIP neighborhood view & \$537K & 15.0 & 35.0 & +3.0\% [0.0\%, +6.1\%] \\
+\quad + ResNet-18 photo features & \$529K & 14.3 & 36.7 & +1.5\% [$-$0.9\%, +4.4\%] \\
+\quad + CLIP residual head & \$525K & 14.7 & 35.7 & +0.8\% [$-$0.9\%, +2.6\%] \\
+\quad + ResNet-18 residual head & \$525K & 14.4 & 36.7 & +0.7\% [$-$0.6\%, +2.0\%] \\
+\midrule
+Ridge, layout + location & \$572K & 16.5 & 31.5 & -- \\
+\quad + CLIP photo features & \$571K & 16.9 & 31.2 & $-$0.2\% [$-$2.4\%, +2.2\%] \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table*}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+results_debug/
+data/raw/
+data/images/
+data/houses/raw/
+data/houses/*.npy

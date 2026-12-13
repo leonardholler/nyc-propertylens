@@ -1,0 +1,27 @@
+\begin{table}[t]
+\caption{Median absolute percentage error on the test blocks by subgroup: GBT on layout and location without photos, with CLIP photo features, and with the CLIP residual head.}
+\label{tab:breakdown}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Subgroup & Sales & No photo & + features & + head \\
+\midrule
+Manhattan & 1,678 & 15.3 & 16.2 & 15.2 \\
+Brooklyn & 996 & 10.9 & 11.9 & 12.0 \\
+\midrule
+Built 2020+ & 382 & 10.6 & 13.3 & 12.5 \\
+Older / unknown & 2,292 & 14.0 & 14.8 & 14.5 \\
+\midrule
+$<$ \$0.7M & 372 & 14.5 & 13.2 & 15.7 \\
+\$0.7--1.2M & 631 & 10.3 & 11.6 & 11.2 \\
+\$1.2--2.5M & 979 & 13.5 & 14.7 & 14.3 \\
+$>$ \$2.5M & 692 & 16.9 & 19.1 & 16.0 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table}

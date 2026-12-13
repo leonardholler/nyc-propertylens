@@ -1,0 +1,128 @@
+[
+ {
+  "base": "GBT: layout + location",
+  "model": "GBT: layout + location + aerial (CLIP)",
+  "mae_change": 43205.55619331723,
+  "pct_change": 9.153420467090863,
+  "ci95": [
+   9440.82054204387,
+   83824.32475524452
+  ],
+  "pct_ci95": [
+   1.9967502515721538,
+   15.164760843429429
+  ]
+ },
+ {
+  "base": "GBT: layout + location",
+  "model": "GBT: layout + location + aerial (ResNet-18)",
+  "mae_change": 12859.263461269613,
+  "pct_change": 2.7243312140558684,
+  "ci95": [
+   -7153.385928945127,
+   33539.282458172325
+  ],
+  "pct_ci95": [
+   -1.491114166032342,
+   7.354330615466606
+  ]
+ },
+ {
+  "base": "GBT: layout + location",
+  "model": "GBT: + context view only (CLIP)",
+  "mae_change": 35791.26635033364,
+  "pct_change": 7.582647668933783,
+  "ci95": [
+   4467.19743696331,
+   70430.61083774222
+  ],
+  "pct_ci95": [
+   1.1056901514222996,
+   12.70447687235506
+  ]
+ },
+ {
+  "base": "GBT: layout + location",
+  "model": "GBT + photo residual head (CLIP)",
+  "mae_change": 1245.8234924080898,
+  "pct_change": 0.2639370316810008,
+  "ci95": [
+   -16986.775872535287,
+   19442.975336999236
+  ],
+  "pct_ci95": [
+   -3.442467576416737,
+   4.388100544044715
+  ]
+ },
+ {
+  "base": "GBT: layout + location",
+  "model": "GBT + photo residual head (ResNet-18)",
+  "mae_change": -4558.434216105787,
+  "pct_change": -0.9657384079236506,
+  "ci95": [
+   -15622.763365611456,
+   5252.875982044773
+  ],
+  "pct_ci95": [
+   -3.4167915794906825,
+   1.1092819693275207
+  ]
+ },
+ {
+  "base": "GBT: layout",
+  "model": "GBT: layout + location",
+  "mae_change": -151765.76771486382,
+  "pct_change": -24.3299686420605,
+  "ci95": [
+   -218463.6657848293,
+   -96000.50988719155
+  ],
+  "pct_ci95": [
+   -29.90117032158299,
+   -18.155007428697626
+  ]
+ },
+ {
+  "base": "Ridge: layout + location",
+  "model": "Ridge: layout + location + aerial",
+  "mae_change": 17707.128302459256,
+  "pct_change": 3.0834478001067205,
+  "ci95": [
+   -17676.93064289137,
+   57385.848397694484
+  ],
+  "pct_ci95": [
+   -3.2229988830921075,
+   11.834171735001807
+  ]
+ },
+ {
+  "base": "Fusion net: layout + location",
+  "model": "Fusion net: layout + location + aerial (CLIP)",
+  "mae_change": 39879.53291826381,
+  "pct_change": 6.7518800458084245,
+  "ci95": [
+   -21071.355592369764,
+   102449.36866546593
+  ],
+  "pct_ci95": [
+   -3.505758905490495,
+   17.997290831983584
+  ]
+ },
+ {
+  "base": "Fusion net: layout + location",
+  "model": "Fusion net: layout + location + aerial (ResNet-18)",
+  "mae_change": -13706.608773139422,
+  "pct_change": -2.320623425072246,
+  "ci95": [
+   -48647.04526982898,
+   22826.36307974038
+  ],
+  "pct_ci95": [
+   -9.320727684781275,
+   3.6998464291354645
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+rule,removed,remaining
+"Recorded Manhattan/Brooklyn residential condo unit sales 2024-2025 (classes R1,R2,R3,R4,R6)",0,24616
+"Price below $100,000 (zero, nominal or non-market transfer)",6745,17871
+"Same price, date and tax block recorded for several units (bundled sale)",752,17119
+No unit record on the 2024-2027 assessment rolls,0,17119
+"Unit area outside 250-10,000 sq ft",6,17113
+Non-dwelling unit label (RES/COM/storage/parking),52,17061
+"Price per sq ft outside $150-$20,000 (data-entry check)",47,17014

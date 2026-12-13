@@ -1,0 +1,397 @@
+{
+ "selection": {
+  "Ridge: layout": {
+   "kind": "ridge",
+   "parts": [
+    "layout"
+   ],
+   "backbone": "clip",
+   "k": 0,
+   "alpha": 0.01,
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 684180.050648555
+  },
+  "Ridge: layout + location": {
+   "kind": "ridge",
+   "parts": [
+    "layout",
+    "location"
+   ],
+   "backbone": "clip",
+   "k": 0,
+   "alpha": 31.622776601683793,
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 540282.2626042315
+  },
+  "Ridge: aerial photos only": {
+   "kind": "ridge",
+   "parts": [
+    "image"
+   ],
+   "backbone": "clip",
+   "k": 64,
+   "alpha": 1000.0,
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 1149913.5062064014
+  },
+  "Ridge: layout + location + aerial": {
+   "kind": "ridge",
+   "parts": [
+    "layout",
+    "location",
+    "image"
+   ],
+   "backbone": "clip",
+   "k": 64,
+   "alpha": 31.622776601683793,
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 535692.4550227479
+  },
+  "GBT: layout": {
+   "kind": "gbt",
+   "parts": [
+    "layout"
+   ],
+   "backbone": "clip",
+   "k": 0,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 15,
+    "min_leaf": 20,
+    "l2": 1.0
+   },
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 659804.2847126795
+  },
+  "GBT: layout + location": {
+   "kind": "gbt",
+   "parts": [
+    "layout",
+    "location"
+   ],
+   "backbone": "clip",
+   "k": 0,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 31,
+    "min_leaf": 50,
+    "l2": 0.0
+   },
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 549943.0395480663
+  },
+  "GBT: layout + location + aerial (CLIP)": {
+   "kind": "gbt",
+   "parts": [
+    "layout",
+    "location",
+    "image"
+   ],
+   "backbone": "clip",
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 63,
+    "min_leaf": 50,
+    "l2": 0.0
+   },
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 513781.22189529263
+  },
+  "GBT: + building view only (CLIP)": {
+   "kind": "gbt",
+   "parts": [
+    "layout",
+    "location",
+    "image"
+   ],
+   "backbone": "clip",
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 800,
+    "leaves": 63,
+    "min_leaf": 20,
+    "l2": 0.0
+   },
+   "views": [
+    0
+   ],
+   "val_MAE": 502534.1756116791
+  },
+  "GBT: + context view only (CLIP)": {
+   "kind": "gbt",
+   "parts": [
+    "layout",
+    "location",
+    "image"
+   ],
+   "backbone": "clip",
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 63,
+    "min_leaf": 20,
+    "l2": 1.0
+   },
+   "views": [
+    1
+   ],
+   "val_MAE": 506284.9436894048
+  },
+  "GBT: layout + location + aerial (ResNet-18)": {
+   "kind": "gbt",
+   "parts": [
+    "layout",
+    "location",
+    "image"
+   ],
+   "backbone": "resnet18",
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 15,
+    "min_leaf": 20,
+    "l2": 1.0
+   },
+   "views": [
+    0,
+    1
+   ],
+   "val_MAE": 516147.79894422006
+  },
+  "GBT + photo residual head (CLIP)": {
+   "kind": "stack",
+   "backbone": "clip",
+   "k": 64,
+   "alpha": 3000,
+   "val_MAE": 556525.0642656646,
+   "views": [
+    0,
+    1
+   ]
+  },
+  "GBT + photo residual head (ResNet-18)": {
+   "kind": "stack",
+   "backbone": "resnet18",
+   "k": 32,
+   "alpha": 3000,
+   "val_MAE": 563803.5422614036,
+   "views": [
+    0,
+    1
+   ]
+  }
+ },
+ "log": [
+  {
+   "stage": "select",
+   "model": "Ridge: layout",
+   "val_MAE": 684180,
+   "k": 0,
+   "alpha": 0.01
+  },
+  {
+   "stage": "select",
+   "model": "Ridge: layout + location",
+   "val_MAE": 540282,
+   "k": 0,
+   "alpha": 31.622776601683793
+  },
+  {
+   "stage": "select",
+   "model": "Ridge: aerial photos only",
+   "val_MAE": 1149914,
+   "k": 64,
+   "alpha": 1000.0
+  },
+  {
+   "stage": "select",
+   "model": "Ridge: layout + location + aerial",
+   "val_MAE": 535692,
+   "k": 64,
+   "alpha": 31.622776601683793
+  },
+  {
+   "stage": "select",
+   "model": "GBT: layout",
+   "val_MAE": 659804,
+   "k": 0,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 15,
+    "min_leaf": 20,
+    "l2": 1.0
+   }
+  },
+  {
+   "stage": "select",
+   "model": "GBT: layout + location",
+   "val_MAE": 549943,
+   "k": 0,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 31,
+    "min_leaf": 50,
+    "l2": 0.0
+   }
+  },
+  {
+   "stage": "select",
+   "model": "GBT: layout + location + aerial (CLIP)",
+   "val_MAE": 513781,
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 63,
+    "min_leaf": 50,
+    "l2": 0.0
+   }
+  },
+  {
+   "stage": "select",
+   "model": "GBT: + building view only (CLIP)",
+   "val_MAE": 502534,
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 800,
+    "leaves": 63,
+    "min_leaf": 20,
+    "l2": 0.0
+   }
+  },
+  {
+   "stage": "select",
+   "model": "GBT: + context view only (CLIP)",
+   "val_MAE": 506285,
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 63,
+    "min_leaf": 20,
+    "l2": 1.0
+   }
+  },
+  {
+   "stage": "select",
+   "model": "GBT: layout + location + aerial (ResNet-18)",
+   "val_MAE": 516148,
+   "k": 32,
+   "params": {
+    "lr": 0.05,
+    "iters": 400,
+    "leaves": 15,
+    "min_leaf": 20,
+    "l2": 1.0
+   }
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location",
+   "seed": 0,
+   "val_logMAE": 0.325,
+   "epochs": 36
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location",
+   "seed": 1,
+   "val_logMAE": 0.3463,
+   "epochs": 24
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location",
+   "seed": 2,
+   "val_logMAE": 0.2617,
+   "epochs": 65
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (ResNet-18)",
+   "seed": 0,
+   "val_logMAE": 0.3143,
+   "epochs": 57
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (ResNet-18)",
+   "seed": 1,
+   "val_logMAE": 0.282,
+   "epochs": 83
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (ResNet-18)",
+   "seed": 2,
+   "val_logMAE": 0.2264,
+   "epochs": 126
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (CLIP)",
+   "seed": 0,
+   "val_logMAE": 0.2999,
+   "epochs": 57
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (CLIP)",
+   "seed": 1,
+   "val_logMAE": 0.3536,
+   "epochs": 24
+  },
+  {
+   "stage": "fusion",
+   "model": "Fusion net: layout + location + aerial (CLIP)",
+   "seed": 2,
+   "val_logMAE": 0.2383,
+   "epochs": 99
+  },
+  {
+   "stage": "select",
+   "model": "GBT + photo residual head (CLIP)",
+   "val_MAE": 556525,
+   "k": 64,
+   "alpha": 3000
+  },
+  {
+   "stage": "select",
+   "model": "GBT + photo residual head (ResNet-18)",
+   "val_MAE": 563804,
+   "k": 32,
+   "alpha": 3000
+  }
+ ]
+}
