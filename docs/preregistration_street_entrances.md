@@ -45,3 +45,12 @@ has never seen. The aerial-photo experiment found no gain because roof and neigh
 * Detector accuracy: about 150 entrance images hand-labelled (canopy, doorman visible, scaffolding/sidewalk shed)
   before looking at their scores; report the ROC AUC of the matching CLIP description.
 * Whatever the outcome, it is reported. No further features are added after seeing these results.
+
+## Amendment 1 (2026-12-13, before any scores or results were computed)
+
+A quality check of a random sample of downloaded images (images only, no scores, prices or model outputs) showed
+that many qualifying photos are forward-facing street captures in which the building lies off-centre, so a centre
+crop shows mostly road. The crop is therefore taken toward the address: the horizontal position of the address in
+the frame is estimated from the signed angle between the camera heading and the bearing to the address, assuming a
+70-degree horizontal field of view, and a square crop of full image height is centred there (clipped to the frame).
+Everything else in this plan is unchanged.
