@@ -239,3 +239,70 @@ Subgroup & Sales & No photo & + features & + head \\
 \end{table}
 """
 (OUT / "tab_breakdown.tex").write_text(tab)
+
+# ---------- street-level entrance experiment ----------
+ent_path = R / "entrance_results.csv"
+if ent_path.exists():
+    en = pd.read_csv(ent_path)
+    det = json.load(open(R / "entrance_detector_accuracy.json"))
+    esel = json.load(open(R / "entrance_selection.json"))
+    efs = json.load(open(R / "entrance_figure_stats.json"))
+    simg = pd.read_csv(P / "street_images.csv")
+    def er(scope, model):
+        return en[(en.scope == scope) & (en.model == model)].iloc[0]
+    EH, ET, EB = "GBT + entrance head (street photos)", "GBT + entrance features in trees", BASE
+    def ci(r):
+        lo, hi = json.loads(r["pct_ci95"])
+        return f"{pct(r['pct_change'])} [{pct(lo)}, {pct(hi)}]"
+    lines = []
+    for scope, lab in [("cv", "5-fold CV, all sales (primary)"), ("cv, buildings with street photo", "5-fold CV, sales with a photo"),
+                       ("test", "Test blocks, all sales"), ("test, buildings with street photo", "Test blocks, sales with a photo")]:
+        b0, h, t = er(scope, EB), er(scope, EH), er(scope, ET)
+        lines.append(f"{lab} & {int(b0['n']):,} & {k(b0['MAE'])} & {k(h['MAE'])} & {ci(h)} & {k(t['MAE'])} & {ci(t)} \\\\")
+    l0, l1, l2 = er("later-sale holdout", EB), er("later-sale holdout", EH), er("later-sale holdout", ET)
+    lines.append(f"Later-sale holdout & {int(l0['n']):,} & {k(l0['MAE'])} & {k(l1['MAE'])} & {pct((l1['MAE']/l0['MAE']-1)*100)} & {k(l2['MAE'])} & {pct((l2['MAE']/l0['MAE']-1)*100)} \\\\")
+    tab = r"""\begin{table*}[t]
+\caption{Pre-registered street-level entrance experiment. MAE of the GBT on layout and location (no photo), the GBT plus the entrance residual head (primary model) and the GBT with entrance scores as tree inputs. $\Delta$: change in MAE against the no-photo model with a 95\% block-bootstrap interval (none for the holdout).}
+\label{tab:entrance}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrlrl}
+\toprule
+Evaluation & Sales & No photo & + head & $\Delta$ [95\% CI] & + trees & $\Delta$ [95\% CI] \\
+\midrule
+""" + "\n".join(lines) + r"""
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table*}
+"""
+    (OUT / "tab_entrance.tex").write_text(tab)
+    s_all = pd.read_csv(P / "condo_sales.csv")
+    hasb = set(simg.building_id)
+    cov = s_all.building_id.isin(hasb)
+    m2 = {
+        "EntBuildings": f"{simg.building_id.nunique():,}", "EntImages": f"{len(simg):,}",
+        "EntSalesCov": f"{cov.mean()*100:.0f}\\%", "EntManCov": f"{cov[s_all.borough==1].mean()*100:.0f}\\%",
+        "EntBkCov": f"{cov[s_all.borough==3].mean()*100:.0f}\\%",
+        "EntMedYear": f"{int(simg.year.median())}", "EntMedDist": f"{simg.dist_m.median():.0f}",
+        "EntCVHead": pct(er("cv", EH)["pct_change"]), "EntCVHeadCI": "[" + ", ".join(pct(x) for x in json.loads(er("cv", EH)["pct_ci95"])) + "]",
+        "EntTestHead": pct(er("test", EH)["pct_change"]), "EntTestHeadCI": "[" + ", ".join(pct(x) for x in json.loads(er("test", EH)["pct_ci95"])) + "]",
+        "EntTestHeadPhoto": pct(er("test, buildings with street photo", EH)["pct_change"]),
+        "EntTestHeadPhotoCI": "[" + ", ".join(pct(x) for x in json.loads(er("test, buildings with street photo", EH)["pct_ci95"])) + "]",
+        "EntCVTrees": pct(er("cv", ET)["pct_change"]), "EntTestTrees": pct(er("test", ET)["pct_change"]),
+        "EntAlpha": f"{esel['alpha']:,}", "EntAdjSD": f"{efs['adj_sd_pct']:.1f}\\%",
+        "EntAdjLo": pct(efs["adj_range_pct"][0]), "EntAdjHi": pct(efs["adj_range_pct"][1]),
+        "AUCCanopyFabric": f"{det['auc'][[k_ for k_ in det['auc'] if 'fabric' in k_][0]]:.2f}",
+        "AUCCanopySidewalk": f"{det['auc'][[k_ for k_ in det['auc'] if 'extending' in k_][0]]:.2f}",
+        "AUCScaffold": f"{det['auc'][[k_ for k_ in det['auc'] if 'scaffolding' in k_][0]]:.2f}",
+        "NCanopy": str(det["positives"]["canopy"]), "NScaffold": str(det["positives"]["scaffolding"]),
+        "NDoorman": str(det["positives"]["doorman"]),
+    }
+    with open(OUT / "numbers.tex", "a") as fh:
+        fh.write("\n".join(f"\\newcommand{{\\{a}}}{{{b}}}" for a, b in m2.items()) + "\n")
+    for a, b2 in m2.items():
+        print(a, b2)

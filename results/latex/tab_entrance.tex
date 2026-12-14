@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\caption{Pre-registered street-level entrance experiment. MAE of the GBT on layout and location (no photo), the GBT plus the entrance residual head (primary model) and the GBT with entrance scores as tree inputs. $\Delta$: change in MAE against the no-photo model with a 95\% block-bootstrap interval (none for the holdout).}
+\label{tab:entrance}
+\vskip -0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrlrl}
+\toprule
+Evaluation & Sales & No photo & + head & $\Delta$ [95\% CI] & + trees & $\Delta$ [95\% CI] \\
+\midrule
+5-fold CV, all sales (primary) & 17,014 & \$521K & \$521K & 0.0\% [$-$0.5\%, +0.6\%] & \$525K & +0.8\% [$-$1.8\%, +3.7\%] \\
+5-fold CV, sales with a photo & 7,952 & \$542K & \$545K & +0.6\% [$-$0.4\%, +1.7\%] & \$561K & +3.5\% [$-$0.4\%, +7.6\%] \\
+Test blocks, all sales & 2,674 & \$472K & \$465K & $-$1.5\% [$-$2.6\%, $-$0.5\%] & \$513K & +8.7\% [+3.3\%, +13.2\%] \\
+Test blocks, sales with a photo & 1,255 & \$569K & \$556K & $-$2.2\% [$-$4.1\%, $-$0.4\%] & \$630K & +10.7\% [+2.5\%, +16.3\%] \\
+Later-sale holdout & 703 & \$471K & \$463K & $-$1.9\% & \$529K & +12.3\% \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\vskip -0.15in
+\end{table*}
