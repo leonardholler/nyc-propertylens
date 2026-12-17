@@ -66,7 +66,7 @@ The cleaned condo dataset contains **17,014 sales of 3,616 buildings on 2,184 ta
 Python 3.11+ on a laptop CPU is enough (no GPU needed). The full pipeline takes about 1.5 hours, most of it spent downloading and embedding images.
 
 ```bash
-git clone https://github.com/<your-username>/nyc-propertylens.git
+git clone https://github.com/leonardholler/nyc-propertylens.git
 cd nyc-propertylens
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
